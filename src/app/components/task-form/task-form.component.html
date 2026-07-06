@@ -10,22 +10,16 @@
   <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
     <div class="field">
       <label for="title">Title</label>
-      <input
-        id="title"
-        type="text"
-        formControlName="title"
-        placeholder="What needs to be done?"
-        [attr.aria-invalid]="f.title.invalid && f.title.touched"
-        aria-describedby="title-error"
-      />
+      <input id="title" type="text" formControlName="title" placeholder="What needs to be done?"
+        [attr.aria-invalid]="f.title.invalid && f.title.touched" aria-describedby="title-error" />
       @if (f.title.invalid && f.title.touched) {
-        <p id="title-error" class="field__error" role="alert">
-          @if (f.title.errors?.['required']) {
-            Title is required.
-          } @else if (f.title.errors?.['minlength']) {
-            Title must be at least 3 characters.
-          }
-        </p>
+      <p id="title-error" class="field__error" role="alert">
+        @if (f.title.errors?.['required']) {
+        Title is required.
+        } @else if (f.title.errors?.['minlength']) {
+        Title must be at least 3 characters.
+        }
+      </p>
       }
     </div>
 
@@ -33,7 +27,7 @@
       <label for="status">Status</label>
       <select id="status" formControlName="status">
         @for (option of statusOptions; track option) {
-          <option [value]="option">{{ option }}</option>
+        <option [value]="option">{{ option }}</option>
         }
       </select>
     </div>
@@ -42,38 +36,26 @@
       <label for="priority">Priority</label>
       <select id="priority" formControlName="priority">
         @for (option of priorityOptions; track option) {
-          <option [value]="option">{{ option }}</option>
+        <option [value]="option">{{ option }}</option>
         }
       </select>
     </div>
 
     <div class="field">
       <label for="assignee">Assignee</label>
-      <input
-        id="assignee"
-        type="text"
-        formControlName="assignee"
-        placeholder="Team member name"
-        [attr.aria-invalid]="f.assignee.invalid && f.assignee.touched"
-        aria-describedby="assignee-error"
-      />
+      <input id="assignee" type="text" formControlName="assignee" placeholder="Team member name"
+        [attr.aria-invalid]="f.assignee.invalid && f.assignee.touched" aria-describedby="assignee-error" />
       @if (f.assignee.invalid && f.assignee.touched) {
-        <p id="assignee-error" class="field__error" role="alert">Assignee is required.</p>
+      <p id="assignee-error" class="field__error" role="alert">Assignee is required.</p>
       }
     </div>
 
     <div class="field">
       <label for="dueDate">Due Date</label>
-      <input
-        id="dueDate"
-        type="date"
-        formControlName="dueDate"
-        [min]="minDate"
-        [attr.aria-invalid]="f.dueDate.invalid && f.dueDate.touched"
-        aria-describedby="dueDate-error"
-      />
+      <input id="dueDate" type="date" formControlName="dueDate" [min]="minDate"
+        [attr.aria-invalid]="f.dueDate.invalid && f.dueDate.touched" aria-describedby="dueDate-error" />
       @if (f.dueDate.invalid && f.dueDate.touched) {
-        <p id="dueDate-error" class="field__error" role="alert">Due date is required.</p>
+      <p id="dueDate-error" class="field__error" role="alert">Due date is required.</p>
       }
     </div>
 

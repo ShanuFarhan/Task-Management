@@ -23,7 +23,7 @@ export class TaskService {
 
   private nextId = 1;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(private readonly http: HttpClient) { }
 
   loadInitialTasks(): Observable<Task[]> {
     return this.http.get<TodoApiItem[]>(API_URL).pipe(
