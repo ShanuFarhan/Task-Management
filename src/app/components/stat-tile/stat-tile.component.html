@@ -1,0 +1,22 @@
+<div class="stat-tile" [class]="'stat-tile--' + tone">
+  <span class="stat-tile__icon" aria-hidden="true">
+    @switch (tone) {
+      @case ('pending') {
+        <app-icon name="clock" [size]="18" />
+      }
+      @case ('progress') {
+        <app-icon name="progress" [size]="18" />
+      }
+      @case ('completed') {
+        <app-icon name="check-circle" [size]="18" />
+      }
+      @default {
+        <app-icon name="list" [size]="18" />
+      }
+    }
+  </span>
+  <div class="stat-tile__body">
+    <span class="stat-tile__value">{{ value }}</span>
+    <span class="stat-tile__label">{{ label }}</span>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<section class="task-form" aria-labelledby="add-task-heading">
+  <div class="task-form__heading">
+    <app-icon class="task-form__icon" name="notes-check" [size]="22" aria-hidden="true" />
+    <div>
+      <h2 id="add-task-heading">Add Task</h2>
+      <p class="task-form__subtitle">Create a new task for your team</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="title">Title</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="What needs to be done?"
+        [attr.aria-invalid]="f.title.invalid && f.title.touched"
+        aria-describedby="title-error"
+      />
+      @if (f.title.invalid && f.title.touched) {
+        <p id="title-error" class="field__error" role="alert">
+          @if (f.title.errors?.['required']) {
+            Title is required.
+          } @else if (f.title.errors?.['minlength']) {
+            Title must be at least 3 characters.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        @for (option of statusOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="priority">Priority</label>
+      <select id="priority" formControlName="priority">
+        @for (option of priorityOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="assignee">Assignee</label>
+      <input
+        id="assignee"
+        type="text"
+        formControlName="assignee"
+        placeholder="Team member name"
+        [attr.aria-invalid]="f.assignee.invalid && f.assignee.touched"
+        aria-describedby="assignee-error"
+      />
+      @if (f.assignee.invalid && f.assignee.touched) {
+        <p id="assignee-error" class="field__error" role="alert">Assignee is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="dueDate">Due Date</label>
+      <input
+        id="dueDate"
+        type="date"
+        formControlName="dueDate"
+        [min]="minDate"
+        [attr.aria-invalid]="f.dueDate.invalid && f.dueDate.touched"
+        aria-describedby="dueDate-error"
+      />
+      @if (f.dueDate.invalid && f.dueDate.touched) {
+        <p id="dueDate-error" class="field__error" role="alert">Due date is required.</p>
+      }
+    </div>
+
+    <button type="submit" class="btn-primary">+ Add Task</button>
+  </form>
+</section>

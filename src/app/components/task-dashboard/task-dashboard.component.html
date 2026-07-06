@@ -1,0 +1,76 @@
+<header class="dashboard-header">
+  <div class="dashboard-header__text">
+    <span class="dashboard-header__eyebrow">Team Workspace</span>
+    <h1>Task Dashboard</h1>
+    <p>Manage and track your team's tasks in one place</p>
+  </div>
+  <div class="dashboard-header__art" aria-hidden="true">
+    <app-icon name="clipboard-check" [size]="42" />
+  </div>
+</header>
+
+<main class="dashboard">
+  @if (stats$ | async; as stats) {
+    <section class="stats" aria-label="Task summary">
+      <app-stat-tile label="Total Tasks" [value]="stats.total" tone="neutral" />
+      <app-stat-tile label="Pending" [value]="stats.pending" tone="pending" />
+      <app-stat-tile label="In Progress" [value]="stats.inProgress" tone="progress" />
+      <app-stat-tile label="Completed" [value]="stats.completed" tone="completed" />
+    </section>
+  }
+
+  <section class="toolbar" aria-label="Search and filter tasks">
+    <div class="field field--search">
+      <label for="search">Search Tasks</label>
+      <div class="search-input">
+        <app-icon name="search" [size]="16" aria-hidden="true" />
+        <input id="search" type="search" [formControl]="searchControl" placeholder="Search by title..." />
+      </div>
+    </div>
+
+    <div class="field field--filter">
+      <label for="status-filter">Filter by Status</label>
+      <select id="status-filter" [formControl]="statusControl">
+        @for (option of statusOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+  </section>
+
+  <div class="dashboard__body">
+    <app-task-form (taskAdded)="onTaskAdded($event)" />
+
+    <section class="task-list" aria-labelledby="task-list-heading">
+      <div class="task-list__header">
+        <h2 id="task-list-heading">Your Tasks</h2>
+        @if (filteredTasks$ | async; as tasks) {
+          <span class="task-list__count" aria-live="polite">{{ tasks.length }} showing</span>
+        }
+      </div>
+
+      @if (loading) {
+        <p class="task-list__status" role="status">Loading tasks…</p>
+      } @else if (loadError) {
+        <p class="task-list__status task-list__status--error" role="alert">
+          Couldn't load tasks from the server. You can still add tasks manually.
+        </p>
+      } @else {
+        @if (filteredTasks$ | async; as tasks) {
+          @if (tasks.length) {
+            <div class="task-grid">
+              @for (task of tasks; track trackByTaskId($index, task)) {
+                <app-task-card [task]="task" />
+              }
+            </div>
+          } @else {
+            <div class="task-list__empty">
+              <p>No tasks found</p>
+              <p class="task-list__empty-hint">Try adjusting your search or filters, or add a new task.</p>
+            </div>
+          }
+        }
+      }
+    </section>
+  </div>
+</main>

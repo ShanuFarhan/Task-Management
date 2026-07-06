@@ -1,0 +1,33 @@
+<article class="task-card" [class]="statusClass" [attr.aria-label]="task.title + ', ' + task.status">
+  <header class="task-card__header">
+    <span class="task-card__id">#{{ task.id }}</span>
+    <span class="badge status-badge" [class]="statusClass">{{ task.status }}</span>
+  </header>
+
+  <h3 class="task-card__title">{{ task.title }}</h3>
+
+  <dl class="task-card__meta">
+    <div class="task-card__row">
+      <dt class="sr-only">Priority</dt>
+      <dd>
+        <span class="badge priority-badge" [class]="priorityClass">{{ task.priority }}</span>
+      </dd>
+    </div>
+
+    <div class="task-card__row">
+      <dt class="sr-only">Assignee</dt>
+      <dd class="task-card__assignee">
+        <span class="avatar" aria-hidden="true">{{ task.assignee.charAt(0) }}</span>
+        <span>{{ task.assignee }}</span>
+      </dd>
+    </div>
+
+    <div class="task-card__row">
+      <dt class="sr-only">Due date</dt>
+      <dd class="task-card__due">
+        <app-icon name="calendar" [size]="16" aria-hidden="true" />
+        <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time>
+      </dd>
+    </div>
+  </dl>
+</article>
